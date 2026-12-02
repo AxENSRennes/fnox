@@ -1,5 +1,47 @@
 # Changelog
 
+## [1.52.0](https://github.com/jdx/fnox/compare/v1.51.0..v1.52.0) - 2026-12-02
+
+### 🚀 Features
+
+- **(age)** support post-quantum keys by [@jdx](https://github.com/jdx) in [#1297](https://github.com/jdx/fnox/pull/1297)
+- **(config)** merge provider entries across config files with merge = true by [@jdx](https://github.com/jdx) in [#1296](https://github.com/jdx/fnox/pull/1296)
+
+### 🐛 Bug Fixes
+
+- **(check)** report secrets that fail when exec resolves them together, and print daemon resolve warnings by [@jdx](https://github.com/jdx) in [#1284](https://github.com/jdx/fnox/pull/1284)
+- **(config)** flag provider secrets that have no value in doctor, list and get by [@jdx](https://github.com/jdx) in [#1283](https://github.com/jdx/fnox/pull/1283)
+- **(doppler)** resolve present secrets when other secrets in the batch are missing by [@jdx](https://github.com/jdx) in [#1282](https://github.com/jdx/fnox/pull/1282)
+- **(set)** store and restore binary data with --base64-encode and --base64-decode by [@jdx](https://github.com/jdx) in [#1292](https://github.com/jdx/fnox/pull/1292)
+
+### 📚 Documentation
+
+- **(keychain)** explain re-prompts after upgrading source-built binaries by [@jdx](https://github.com/jdx) in [#1285](https://github.com/jdx/fnox/pull/1285)
+
+### 🧪 Testing
+
+- add hermetic perf benches for hook-env, get and exec by [@jdx](https://github.com/jdx) in [#1276](https://github.com/jdx/fnox/pull/1276)
+
+### 🛡️ Security
+
+- **(release)** keep release artifacts long enough to re-run failed jobs by [@jdx](https://github.com/jdx) in [#1293](https://github.com/jdx/fnox/pull/1293)
+- install new mise releases immediately so downloads retry GitHub's status 618 by [@jdx](https://github.com/jdx) in [#1278](https://github.com/jdx/fnox/pull/1278)
+
+### 🔍 Other Changes
+
+- keep mise's 24h release age and require 2026.12.0 with min_version by [@jdx](https://github.com/jdx) in [#1281](https://github.com/jdx/fnox/pull/1281)
+- measure the merge base when the perf gate has no baseline for it by [@jdx](https://github.com/jdx) in [#1274](https://github.com/jdx/fnox/pull/1274)
+- remove pr-closer and fix jactionlint 2.7.0 findings by [@jdx](https://github.com/jdx) in [#1290](https://github.com/jdx/fnox/pull/1290)
+
+### 📦️ Dependency Updates
+
+- update rust crate usage-rs to v7.5.0 by [@renovate[bot]](https://github.com/renovate[bot]) in [#1275](https://github.com/jdx/fnox/pull/1275)
+- update github actions by [@renovate[bot]](https://github.com/renovate[bot]) in [#1286](https://github.com/jdx/fnox/pull/1286)
+- lock file maintenance by [@renovate[bot]](https://github.com/renovate[bot]) in [#1289](https://github.com/jdx/fnox/pull/1289)
+- update rust crate gcp_auth to 0.13 by [@renovate[bot]](https://github.com/renovate[bot]) in [#1288](https://github.com/jdx/fnox/pull/1288)
+- lock file maintenance by [@renovate[bot]](https://github.com/renovate[bot]) in [#1291](https://github.com/jdx/fnox/pull/1291)
+- lock file maintenance by [@renovate[bot]](https://github.com/renovate[bot]) in [#1294](https://github.com/jdx/fnox/pull/1294)
+
 ## [1.51.0](https://github.com/jdx/fnox/compare/v1.50.0..v1.51.0) - 2026-11-30
 
 ### 🚀 Features
