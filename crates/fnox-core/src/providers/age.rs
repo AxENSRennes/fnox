@@ -356,13 +356,20 @@ impl crate::providers::Provider for AgeEncryptionProvider {
         let mut plugin_recipients: Vec<age::plugin::Recipient> = Vec::new();
 
         for recipient in &self.recipients {
-            // Try parsing as SSH recipient first
+            // Existing configurations may still use legacy SSH or X25519 recipients.
+            #[allow(deprecated)]
             if let Ok(ssh_recipient) = recipient.parse::<age::ssh::Recipient>() {
                 parsed_recipients.push(Box::new(ssh_recipient));
                 continue;
             }
 
             // Try native age recipient
+            if let Ok(age_recipient) = recipient.parse::<age::pq::Recipient>() {
+                parsed_recipients.push(Box::new(age_recipient));
+                continue;
+            }
+
+            #[allow(deprecated)]
             if let Ok(age_recipient) = recipient.parse::<age::x25519::Recipient>() {
                 parsed_recipients.push(Box::new(age_recipient));
                 continue;
@@ -926,6 +933,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(deprecated)]
     fn detects_and_decrypts_passphrase_encrypted_identity() {
         let identity = age::x25519::Identity::generate();
         let secret = identity.to_string();
@@ -943,6 +951,7 @@ mod tests {
         }
     }
 
+    #[allow(deprecated)]
     fn test_provider() -> (AgeEncryptionProvider, tempfile::TempPath) {
         let identity = age::x25519::Identity::generate();
         let key_file = tempfile::NamedTempFile::new().unwrap();
@@ -963,7 +972,31 @@ mod tests {
         )
     }
 
+    #[tokio::test]
+    async fn encrypts_to_native_post_quantum_recipients() {
+        use crate::providers::Provider as _;
+
+        let identity = age::pq::Identity::generate();
+        let second_identity = age::pq::Identity::generate();
+        let key_file = tempfile::NamedTempFile::new().unwrap();
+        std::fs::write(key_file.path(), identity.to_string().expose_secret()).unwrap();
+        let provider = AgeEncryptionProvider::new(
+            vec![
+                identity.to_public().to_string(),
+                second_identity.to_public().to_string(),
+            ],
+            Some(key_file.path().to_string_lossy().into_owned()),
+            OptionProviderSecretRef::none(),
+            Default::default(),
+            None,
+        )
+        .unwrap();
+        let encrypted = provider.encrypt("test value").await.unwrap();
+        assert_eq!(provider.get_secret(&encrypted).await.unwrap(), "test value");
+    }
+
     #[test]
+    #[allow(deprecated)]
     fn inline_key_changes_preserve_identity_selection_and_cache_boundaries() {
         const CHILD: &str = "FNOX_TEST_INLINE_IDENTITY_CHILD";
         if env::var_os(CHILD).is_none() {
